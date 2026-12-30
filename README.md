@@ -1,10 +1,13 @@
+
 # TTKA | MATLAB
 
 Recover a clean third-order tensor from incomplete observations with sparse corruption and Gaussian noise using ket augmentation and adaptive tensor-train weights.
 
 ## Run one experiment
 
-Open this package's root in MATLAB R2020b with Image Processing Toolbox. Use one package at a time because both provide demo_image and demo_video. Each demo sets seed 42, restores the path and random state, and displays the reference, degraded data and TTKA reconstruction when called without outputs.
+**No Tensor Toolbox installation is required for either demo.** The solver implements ket augmentation and tensor-train operations in `lib/TTKA.m`. Both demos use MATLAB Image Processing Toolbox for `imnoise`.
+
+Open this package in MATLAB (tested with R2020b). Use one package at a time because both provide demo_image and demo_video. Each demo sets seed 42, restores the path and random state, and displays the reference, degraded data and TTKA reconstruction when called without outputs.
 
 ```matlab
 demo_image
@@ -15,7 +18,7 @@ demo_video
 
 The default image is `desert.mat`. The default video is `stefan_40.mat` (40 grayscale frames, variable WW). For a short installation check, use `demo_video('b','stefan_40.mat',2)`. Omit the third argument for normal stopping. The optional output G is the masked input, and Omega is a logical array with true at observed entries. The two demos use separate parameter sets and one degradation setting each.
 
-The files in dataset come from the authors' experiment folders. The original benchmark owners retain their rights. The included data are for reproducing the experiments. The local working copy contains Sandia Tensor Toolbox 2.5 in lib/tensor_toolbox. The public archive omits its files per section 2 of the supplied license. Both demos run without installing that toolbox. TTKA uses local ket and TT routines.
+The files in dataset come from the authors' experiment folders. The original benchmark owners retain their rights. The included data are for reproducing the experiments.
 
 ## Laplace-like penalty
 
@@ -53,7 +56,7 @@ Run `run_demo` to display the RGB comparison and one summary line. Use `[X,score
 
 RGB reports RSE and PSNR. Video adds frame-averaged SSIM. The field `scores.psnr` pools all entries of all channels or frames, including observed ones. For normalized data it equals `10*log10(1/mean((ref(:)-X(:)).^2))` dB. Video demos clip the result to [0,1] before evaluation. RGB uses raw output.
 
-`scores.rse` is the Frobenius norm of the error divided by the reference Frobenius norm. SSIM uses valid 11 ¡Á 11 Gaussian windows with sigma 1.5, averaged over channels or frames. The iteration count is in `scores.iterations`.
+`scores.rse` is the Frobenius norm of the error divided by the reference Frobenius norm. SSIM uses valid 11 Ã— 11 Gaussian windows with sigma 1.5, averaged over channels or frames. The iteration count is in `scores.iterations`.
 
 ## Citation
 
